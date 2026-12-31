@@ -1,0 +1,37 @@
+node_modules
+.pnpm-store/
+.DS_Store
+dist
+dist-ssr
+*.local
+.env*
+!.env.example
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# database
+packages/database/drizzle/meta/_journal.json.tmp
+
+# turbo
+.turbo
+.playwright-cli
+output
+
+# typescript
+*.tsbuildinfo
+
+# Paraglide compiler output
+packages/i18n/src/generated/
+packages/i18n/project.inlang/cache/
+playwright-report/
+test-results/
+
+.worktree/
+
+# Rust build artifacts
+**/target/
+!.env.production.example

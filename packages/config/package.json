@@ -1,0 +1,18 @@
+{
+  "name": "@workspace/config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "files": [
+    "src",
+    "typescript",
+    "eslint",
+    "source-size.mjs"
+  ],
+  "exports": {
+    "./project": "./src/project.json",
+    "./typescript/*": "./typescript/*",
+    "./eslint/source-size": "./eslint/source-size.mjs"
+  }
+}

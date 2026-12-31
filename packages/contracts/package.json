@@ -1,0 +1,24 @@
+{
+  "name": "@workspace/contracts",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tanstack/eslint-config": "0.3.2",
+    "eslint": "9.36.0",
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    "./auth/constraints": "./src/auth.constraints.ts",
+    "./pagination/types": "./src/pagination.types.ts",
+    "./users/constraints": "./src/users.constraints.ts",
+    "./pagination/constraints": "./src/pagination.constraints.ts"
+  }
+}

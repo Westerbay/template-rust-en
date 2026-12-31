@@ -1,0 +1,49 @@
+{
+  "name": "webapp-template",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "turbo build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm api:check && pnpm docs:check && pnpm project:check && pnpm build",
+    "api:check": "node scripts/rust/check-assets.mjs && node scripts/api-contract.mjs check",
+    "api:generate": "node scripts/rust/check-assets.mjs --write && node scripts/api-contract.mjs generate",
+    "dev": "turbo dev",
+    "dev:down": "docker compose down",
+    "dev:infra": "docker compose up -d --wait",
+    "docs:check": "node scripts/docs-check.mjs",
+    "lint": "turbo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "project:check": "pnpm size:check && pnpm tooling:test && pnpm boundaries:check && node scripts/project-check.mjs",
+    "boundaries:check": "turbo build --filter=\"./packages/*\" && depcruise --config packages/config/dependency-cruiser.mjs apps packages",
+    "boundaries:test": "node --test scripts/test/boundaries.test.mjs",
+    "setup": "node --env-file-if-exists=.env scripts/rust/cli.mjs setup",
+    "tooling:test": "pnpm boundaries:test && node --test scripts/test/source-size.test.mjs scripts/test/components.test.mjs",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "test:integration": "sh scripts/rust/check.sh",
+    "test:e2e": "node scripts/rust/frontend-check.mjs",
+    "test:dependency-security": "node --test scripts/security/deepmerge.test.cjs",
+    "test:html": "node scripts/html-check.mjs",
+    "size:check": "node scripts/quality/source-size.mjs",
+    "clean:rust": "cargo clean --manifest-path apps/api/Cargo.toml",
+    "db:migrate": "node --env-file-if-exists=.env scripts/rust/cli.mjs migrate",
+    "docker:build": "docker build -t webapp-api:local apps/api"
+  },
+  "devDependencies": {
+    "deepmerge": "4.3.1",
+    "dependency-cruiser": "18.7.2",
+    "prettier": "3.8.3",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "turbo": "2.9.18",
+    "typescript": "5.9.3",
+    "vnu-jar": "26.12.22",
+    "orval": "8.45.0"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24.22.1 <25",
+    "pnpm": ">=12.11.2"
+  }
+}
